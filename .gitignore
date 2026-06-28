@@ -1,0 +1,35 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Generated ML artifacts (run main.py or run_pipeline.bat to recreate)
+models/*.pkl
+outputs/*
+!outputs/.gitkeep
+!models/.gitkeep
+
+# Logs
+*.log

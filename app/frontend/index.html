@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChurnInsight | Customer Churn Prediction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">CI</div>
+        <div>
+          <h1>ChurnInsight</h1>
+          <p>ML Analytics Dashboard</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-section="overview">Overview</button>
+        <button class="nav-item" data-section="data">Customer Data</button>
+        <button class="nav-item" data-section="models">Model Performance</button>
+        <button class="nav-item" data-section="eda">EDA Insights</button>
+        <button class="nav-item" data-section="predictions">Live Predictions</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="backend-status">Connecting...</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Overview</h2>
+          <p id="page-subtitle">End-to-end churn prediction powered by Scikit-learn &amp; XGBoost</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge">Matplotlib</span>
+          <span class="badge">Scikit-learn</span>
+          <span class="badge accent">XGBoost</span>
+        </div>
+      </header>
+
+      <section id="section-overview" class="section active">
+        <div id="overview-error"></div>
+        <div class="kpi-grid" id="kpi-grid"><div class="loading">Loading overview...</div></div>
+        <div class="chart-grid">
+          <div class="card">
+            <div class="card-header"><h3>Churn Distribution</h3></div>
+            <canvas id="churnChart"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Churn Rate by Contract</h3></div>
+            <canvas id="contractChart"></canvas>
+          </div>
+        </div>
+        <div class="card full-width">
+          <div class="card-header"><h3>Tenure Comparison (Churned vs Retained)</h3></div>
+          <canvas id="tenureChart" height="90"></canvas>
+        </div>
+      </section>
+
+      <section id="section-data" class="section">
+        <div id="data-error"></div>
+        <div class="card full-width">
+          <div class="card-header row-between">
+            <h3>Customer Records</h3>
+            <div class="filters">
+              <input type="search" id="search-input" placeholder="Search customers..." />
+              <select id="churn-filter">
+                <option value="all">All Customers</option>
+                <option value="Yes">Churned</option>
+                <option value="No">Retained</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="data-table">
+              <thead></thead>
+              <tbody><tr><td class="loading-cell">Loading data...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button id="prev-page" class="btn secondary">Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button id="next-page" class="btn secondary">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-models" class="section">
+        <div id="models-error"></div>
+        <div class="model-grid" id="model-cards"><div class="loading">Loading model metrics...</div></div>
+        <div class="card full-width">
+          <div class="card-header"><h3>Metrics Comparison</h3></div>
+          <canvas id="metricsChart" height="100"></canvas>
+        </div>
+        <div class="card full-width" id="eval-chart-card" style="display:none;">
+          <div class="card-header"><h3>ROC Curve Comparison</h3></div>
+          <img id="roc-image" alt="ROC curves" class="eval-image" />
+        </div>
+      </section>
+
+      <section id="section-eda" class="section">
+        <p class="section-desc">Visualizations generated with Matplotlib &amp; Seaborn during exploratory analysis.</p>
+        <div id="eda-error"></div>
+        <div class="eda-grid" id="eda-grid"><div class="loading">Loading EDA charts...</div></div>
+      </section>
+
+      <section id="section-predictions" class="section">
+        <div id="predictions-error"></div>
+        <div class="card full-width">
+          <div class="card-header row-between">
+            <div>
+              <h3>Live Predictions</h3>
+              <p class="muted">Random sample from your dataset — aligned customer IDs from backend</p>
+            </div>
+            <button id="refresh-predictions" class="btn primary">Refresh Sample</button>
+          </div>
+          <div class="table-wrap">
+            <table id="predict-table">
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Contract</th>
+                  <th>Tenure</th>
+                  <th>Monthly $</th>
+                  <th>Actual</th>
+                  <th>RF Prediction</th>
+                  <th>RF Prob.</th>
+                  <th>XGB Prediction</th>
+                  <th>XGB Prob.</th>
+                </tr>
+              </thead>
+              <tbody><tr><td colspan="9" class="loading-cell">Loading predictions...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/app.js?v=2"></script>
+</body>
+</html>
